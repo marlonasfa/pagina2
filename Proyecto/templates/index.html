@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Estudiantes{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h1>Estudiantes</h1>
+
+    <form action="/agregar_estudiante" method="POST">
+        <input type="text" name="nombre" placeholder="Nombre" required>
+        <button type="submit">Agregar estudiante</button>
+    </form>
+
+    <h2>Lista de estudiantes</h2>
+    <ul class="list-grid">
+    {% for e in estudiantes %}
+        <li class="list-card">
+            <strong>{{ e.nombre }}</strong>
+            <form action="/eliminar_estudiante/{{ e.id }}" method="POST">
+                <button type="submit" class="danger-button">Eliminar</button>
+            </form>
+        </li>
+    {% endfor %}
+    </ul>
+
+    <div class="link-group">
+        <a href="/materias">Ver Materias</a>
+        <a href="/inscripciones">Ver Inscripciones</a>
+    </div>
+</div>
+{% endblock %}

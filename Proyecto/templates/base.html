@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Gestión Escolar{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="page-header">
+            <div class="brand">Gestión Escolar</div>
+            <nav class="page-nav">
+                <a href="/">Estudiantes</a>
+                <a href="/materias">Materias</a>
+                <a href="/inscripciones">Inscripciones</a>
+            </nav>
+        </header>
+
+        <main class="page-main">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="page-footer">
+            <span>© 2026 Gestión Escolar</span>
+            <span>Aplicación de inscripciones con Flask y SQLite</span>
+        </footer>
+    </div>
+</body>
+</html>
